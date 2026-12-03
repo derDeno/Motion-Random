@@ -9,7 +9,7 @@ Add this dependency to your app’s `pubspec.yaml`.
 ```yaml
 dependencies:
   motion_random_flutter:
-    path: /path/to/PassKey-Mobile-Algo/packages/motion_random_flutter
+    path: /path/to/Motion-Random/packages/motion_random_flutter
 ```
 
 Use Flutter 3.19+ and Dart 3.3+. Native sensor builds inherit the requirements of [sensors_plus](https://pub.dev/packages/sensors_plus#requirements). Include a purpose string for `NSMotionUsageDescription` in your iOS app’s `Info.plist`. For Flutter Web, use HTTPS or localhost.

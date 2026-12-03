@@ -5,7 +5,7 @@ Generate 32-byte tokens in a browser or Node.js, capture foreground phone motion
 ## Install from a local checkout
 
 ```sh
-npm install /path/to/PassKey-Mobile-Algo/packages/motion-random
+npm install /path/to/Motion-Random/packages/motion-random
 ```
 
 ## Generate a token
