@@ -42,4 +42,4 @@ Each returned sample captures a complete acceleration vector (including gravity,
 
 The default token comes from platform randomness. The motion-bound token uses a fresh platform-generated HMAC-SHA-256 key and binds the output to the supplied trace. Both modes return the same output length and rely on platform randomness for security. For WebAuthn passkeys, use your platform’s authenticator.
 
-Run `npm test` from this directory. The package is covered by the [PolyForm Noncommercial license](LICENSE). Commercial use requires separate permission from the licensor.
+Run `npm test` from this directory. The [MIT License](LICENSE) permits commercial use and requires retaining the copyright and permission notices in copies or substantial portions.

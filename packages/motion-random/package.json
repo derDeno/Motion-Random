@@ -12,6 +12,6 @@
   "types": "./index.d.ts",
   "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
   "engines": { "node": ">=20" },
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "license": "MIT",
   "scripts": { "test": "node --test" }
 }

@@ -9,7 +9,11 @@ How much unpredictability do phone accelerometer and gyroscope readings retain a
 | [`@derdeno/motion-random`](packages/motion-random/README.md) | JavaScript and TypeScript projects. Browser motion capture and token generation in browsers and Node.js. |
 | [`motion_random_flutter`](packages/motion_random_flutter/README.md) | Flutter apps with native Android and iOS sensors or browser sensors on Flutter Web. |
 
-Both packages provide platform-generated tokens, optional foreground motion capture, and the same versioned encoding. They can be installed from the checkout. The repository’s [PolyForm Noncommercial license](LICENSE.md) applies to both packages. Commercial use requires separate permission from the licensor.
+Both packages provide platform-generated tokens, optional foreground motion capture, and the same versioned encoding. They can be installed from the checkout.
+
+## License
+
+The repository and both packages are available under the [MIT License](LICENSE.md). Commercial use, modification, and redistribution are permitted. Include the copyright and permission notices in all copies or substantial portions. Third-party dependencies and external datasets follow their own license terms.
 
 ## Run a trial
 
