@@ -71,8 +71,9 @@
 
     <section aria-labelledby="capture-heading">
       <h2 id="capture-heading">Capture a trial</h2>
-      <p>Each trial gives you three seconds to get ready, then records ten seconds of motion. Set the phone down for a stationary trial or move it gently for a shaking trial.</p>
-      <label for="setup">Device and browser <span class="note">(optional)</span></label>
+      <p>Each trial gives you three seconds to get ready, then records ten seconds of motion. Set the phone face up on a stable surface for a stationary trial. For a shaking trial, hold it still until recording starts, then move it gently.</p>
+      <p id="study-guide" hidden>Use a different device label on each phone. Run both trials on each phone, keeping its label the same.</p>
+      <label for="setup">Device and browser <span id="optional-setup" class="note">(optional)</span></label>
       <input id="setup" type="text" maxlength="120" placeholder="e.g. Pixel 9, Chrome">
       <div class="actions">
         <button id="stationary" class="primary" type="button" disabled>Start stationary trial</button>
@@ -80,6 +81,10 @@
         <button id="cancel" type="button" hidden>Cancel trial</button>
       </div>
       <p id="capture-status" class="status" role="status">Checking sensor access…</p>
+      <div id="study-save" hidden>
+        <p id="save-status" class="note" role="status"></p>
+        <button id="retry-save" type="button" hidden>Retry saving</button>
+      </div>
     </section>
 
     <section aria-labelledby="results-heading">
@@ -103,10 +108,10 @@
         <button id="download" type="button" disabled>Download traces (JSON)</button>
         <button id="clear" type="button" disabled>Clear trials</button>
       </div>
-      <p class="note">Traces stay in this tab unless you download them.</p>
+      <p id="trace-note" class="note">Traces stay in this tab unless you download them.</p>
     </section>
 
-    <section aria-labelledby="tokens-heading">
+    <section id="tokens" aria-labelledby="tokens-heading">
       <h2 id="tokens-heading">Generate a demo token</h2>
       <p>Both modes use a fresh 32-byte secret from the browser’s secure generator. The motion-bound mode combines that secret with the latest trace using HMAC-SHA-256. The experiment assigns no security strength to motion.</p>
       <div class="actions">
@@ -130,24 +135,36 @@
     const motionAvailable = window.isSecureContext && typeof window.DeviceMotionEvent === 'function';
     const randomAvailable = window.isSecureContext && typeof window.crypto?.getRandomValues === 'function';
     const bindingAvailable = randomAvailable && Boolean(window.crypto.subtle);
+    const studyMode = location.pathname === '/study';
+    const studyKey = new URLSearchParams(location.hash.slice(1)).get('study');
+    const studySession = studyMode && window.isSecureContext ? crypto.randomUUID() : null;
+    const studyTrials = [];
+    const pending = [];
     const trials = [];
+    let studyConnected = false;
+    let saving = false;
+    let saved = 0;
     let capture = null;
     let requesting = false;
     let generating = false;
 
     function updateControls() {
       const captureBusy = requesting || Boolean(capture);
-      elements.stationary.disabled = elements.shaking.disabled = !motionAvailable || captureBusy;
+      const needsStudySetup = studyMode && (!studyConnected || !elements.setup.value.trim());
+      elements.stationary.disabled = elements.shaking.disabled = !motionAvailable || captureBusy || needsStudySetup;
+      elements.setup.disabled = captureBusy;
       elements.cancel.hidden = !capture;
-      elements.download.disabled = !trials.length;
+      elements.download.disabled = !(studyMode ? studyTrials : trials).length;
       elements.clear.disabled = !trials.length || captureBusy || generating;
       elements['baseline-token'].disabled = !randomAvailable || generating;
       elements['motion-token'].disabled = !bindingAvailable || !trials.length || captureBusy || generating;
+      elements['retry-save'].hidden = !pending.length || saving;
     }
 
     async function startCapture(condition) {
       if (!motionAvailable || requesting || capture) return;
 
+      const setup = elements.setup.value.trim();
       requesting = true;
       elements['capture-status'].textContent = 'Checking motion permission…';
       updateControls();
@@ -155,6 +172,7 @@
         if (typeof DeviceMotionEvent.requestPermission === 'function' &&
             await DeviceMotionEvent.requestPermission() !== 'granted') {
           elements['capture-status'].textContent = 'Motion permission was denied. Allow it in your browser settings to capture a trial.';
+          queueStudyTrial({ condition, setup, samples: [], eventCount: 0 }, 'permission-denied');
           return;
         }
         if (document.hidden) {
@@ -163,7 +181,7 @@
         }
         capture = {
           condition,
-          setup: elements.setup.value.trim(),
+          setup,
           samples: [],
           eventCount: 0,
           timer: setTimeout(beginCapture, prepDurationMs)
@@ -173,6 +191,7 @@
           : 'Starting in three seconds. Wait for the capture to begin.';
       } catch {
         elements['capture-status'].textContent = 'Could not request motion access. Open this page directly in a supported mobile browser.';
+        queueStudyTrial({ condition, setup, samples: [], eventCount: 0 }, 'permission-error');
       } finally {
         requesting = false;
         updateControls();
@@ -181,7 +200,7 @@
 
     function beginCapture() {
       if (document.hidden) {
-        cancelCapture('Trial discarded because the page became hidden.');
+        cancelCapture('Trial discarded because the page became hidden.', 'hidden');
         return;
       }
       capture.startedAt = performance.now();
@@ -214,9 +233,11 @@
       capture = null;
     }
 
-    function cancelCapture(message) {
+    function cancelCapture(message, outcome) {
       if (!capture) return;
+      const { condition, setup, eventCount } = capture;
       stopCapture();
+      queueStudyTrial({ condition, setup, eventCount, samples: [] }, outcome);
       elements['capture-status'].textContent = message;
       updateControls();
     }
@@ -224,8 +245,9 @@
     function finishCapture() {
       const { condition, setup, samples, eventCount } = capture;
       stopCapture();
+      const trial = { condition, setup, eventCount, samples };
+      queueStudyTrial(trial, samples.length ? 'completed' : 'no-readings');
       if (samples.length) {
-        const trial = { condition, setup, eventCount, samples };
         trials.push(trial);
         appendTrial(trial, trials.length);
         elements['capture-status'].textContent = 'Trial ' + trials.length + ' recorded. Run another trial or download your traces.';
@@ -256,16 +278,81 @@
       elements.results.hidden = false;
     }
 
-    function downloadTraces() {
-      const data = {
+    function traceDocument(recordings) {
+      return {
         schema: 'phone-motion-traces-v1',
         source: 'browser-devicemotion',
         captureDurationMs,
         prepDurationMs,
         acceleration: { unit: 'm/s²', components: accelerationComponents, includesGravity: true },
         rotationRate: { unit: 'deg/s', components: rotationComponents },
-        trials
+        trials: recordings
       };
+    }
+
+    async function connectStudy() {
+      if (!studyKey || !studySession) {
+        elements['save-status'].textContent = 'Open the full HTTPS study link with the access code.';
+        return;
+      }
+      elements['save-status'].textContent = 'Connecting to the local recorder…';
+      try {
+        const response = await fetch('/api/study', { headers: { Authorization: 'Bearer ' + studyKey } });
+        if (!response.ok) throw new Error();
+        studyConnected = true;
+        elements['save-status'].textContent = 'Connected to the local recorder. Enter a device label to begin.';
+      } catch {
+        elements['save-status'].textContent = 'Could not connect to the recorder. Check the study link and refresh.';
+      }
+      updateControls();
+    }
+
+    function queueStudyTrial(trial, outcome) {
+      if (!studyConnected) return;
+      const record = { ...trial, outcome, trialId: crypto.randomUUID() };
+      studyTrials.push(record);
+      pending.push(record);
+      void savePending();
+    }
+
+    async function savePending() {
+      if (saving || !pending.length) return;
+      saving = true;
+      elements['save-status'].textContent = 'Saving the trial to this computer…';
+      updateControls();
+      try {
+        while (pending.length) {
+          const next = pending[0];
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 10_000);
+          try {
+            const response = await fetch('/api/trials', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + studyKey },
+              body: JSON.stringify({ ...traceDocument([next]), sessionId: studySession }),
+              keepalive: next.outcome !== 'completed',
+              signal: controller.signal
+            });
+            if (!response.ok) throw new Error();
+          } finally {
+            clearTimeout(timeout);
+          }
+          pending.shift();
+          saved++;
+        }
+        elements['save-status'].textContent = 'Saved to the local recorder. Attempts saved: ' + saved + '.';
+      } catch {
+        elements['save-status'].textContent = 'An upload is pending. Retry saving or download the traces before closing the page.';
+      } finally {
+        saving = false;
+        updateControls();
+      }
+    }
+
+    function downloadTraces() {
+      const data = studyMode
+        ? { ...traceDocument(studyTrials), sessionId: studySession }
+        : traceDocument(trials);
       const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
       const link = document.createElement('a');
       link.href = url;
@@ -327,11 +414,13 @@
 
     elements.stationary.addEventListener('click', () => startCapture('stationary'));
     elements.shaking.addEventListener('click', () => startCapture('shaking'));
-    elements.cancel.addEventListener('click', () => cancelCapture('Trial canceled.'));
+    elements.cancel.addEventListener('click', () => cancelCapture('Trial canceled.', 'canceled'));
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) cancelCapture('Trial discarded because the page became hidden.');
+      if (document.hidden) cancelCapture('Trial discarded because the page became hidden.', 'hidden');
     });
-    window.addEventListener('pagehide', () => cancelCapture('Trial discarded because you left the page.'));
+    window.addEventListener('pagehide', () => cancelCapture('Trial discarded because you left the page.', 'page-left'));
+    elements.setup.addEventListener('input', updateControls);
+    elements['retry-save'].addEventListener('click', savePending);
     elements.download.addEventListener('click', downloadTraces);
     elements.clear.addEventListener('click', () => {
       trials.length = 0;
@@ -346,6 +435,15 @@
     elements['baseline-token'].addEventListener('click', () => generateToken());
     elements['motion-token'].addEventListener('click', () => generateToken(trials.at(-1)));
 
+    if (studyMode) {
+      elements['study-guide'].hidden = false;
+      elements['study-save'].hidden = false;
+      elements['optional-setup'].hidden = true;
+      elements.tokens.hidden = true;
+      elements.clear.hidden = true;
+      elements['trace-note'].textContent = 'Trials are sent to the local recorder. Download a JSON copy if a save fails.';
+      void connectStudy();
+    }
     if (!window.isSecureContext) {
       elements['capture-status'].textContent = 'Open this page over HTTPS on a phone, or on localhost for desktop testing.';
       elements['token-status'].textContent = 'Token generation requires a secure page.';
