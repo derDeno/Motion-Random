@@ -1,0 +1,196 @@
+{
+  "dataset": "u'smile ShakeUnlock 2014, original acceleration recordings",
+  "metadata_sha256": "9dcf5a3bb236eb45a6322eab64dc159436f8c180c786d900c4e0ca9a75c67001",
+  "phone_trials_available": {
+    "GTI9505": 520,
+    "XT1032": 60
+  },
+  "trials_excluded_from_primary": {
+    "under 9.5 seconds of coverage": 60,
+    "gap over 250 ms": 287,
+    "timestamp moved backwards": 1
+  },
+  "participants_available": 29,
+  "bin_widths_m_per_s2": [
+    0.1,
+    1.0
+  ],
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 5144,
+  "analyses": {
+    "primary": {
+      "relative_window_ms": [
+        0,
+        10000
+      ],
+      "exclude_trials_with_gaps_over_250_ms": true,
+      "phone_trials_retained": {
+        "GTI9505": 172,
+        "XT1032": 60
+      },
+      "participants_retained": 26,
+      "distinct_vectors_per_trial": {
+        "fine": {
+          "mean": 901.9162219818894,
+          "ci95": [
+            877.3129218151756,
+            926.1560725732601
+          ]
+        },
+        "whole": {
+          "mean": 634.9554416046498,
+          "ci95": [
+            600.5200825349863,
+            670.7136717571644
+          ]
+        },
+        "difference": {
+          "mean": -266.96078037723964,
+          "ci95": [
+            -290.4545082552253,
+            -243.38726423039626
+          ]
+        }
+      },
+      "previous_vector_match_fraction": {
+        "fine": {
+          "mean": 0.0305575321265695,
+          "ci95": [
+            0.020040304159100252,
+            0.04174568767695179
+          ]
+        },
+        "whole": {
+          "mean": 0.09676402799039457,
+          "ci95": [
+            0.07540533574184571,
+            0.11907222950083478
+          ]
+        },
+        "difference": {
+          "mean": 0.06620649586382507,
+          "ci95": [
+            0.05210707717148648,
+            0.0811988281360111
+          ]
+        }
+      }
+    },
+    "trimmed": {
+      "relative_window_ms": [
+        1000,
+        9000
+      ],
+      "exclude_trials_with_gaps_over_250_ms": true,
+      "phone_trials_retained": {
+        "GTI9505": 172,
+        "XT1032": 60
+      },
+      "participants_retained": 26,
+      "distinct_vectors_per_trial": {
+        "fine": {
+          "mean": 728.1493727175289,
+          "ci95": [
+            708.013129987942,
+            747.1951423523058
+          ]
+        },
+        "whole": {
+          "mean": 534.3764388891651,
+          "ci95": [
+            506.9459744822485,
+            561.8805079361626
+          ]
+        },
+        "difference": {
+          "mean": -193.77293382836376,
+          "ci95": [
+            -211.97086030344082,
+            -176.03407245689206
+          ]
+        }
+      },
+      "previous_vector_match_fraction": {
+        "fine": {
+          "mean": 0.02731937352273044,
+          "ci95": [
+            0.016603938157113977,
+            0.03913264194318726
+          ]
+        },
+        "whole": {
+          "mean": 0.06879819468271067,
+          "ci95": [
+            0.052923187300951725,
+            0.08556579812030854
+          ]
+        },
+        "difference": {
+          "mean": 0.041478821159980236,
+          "ci95": [
+            0.032387897027628273,
+            0.05134095394216529
+          ]
+        }
+      }
+    },
+    "gap_tolerant": {
+      "relative_window_ms": [
+        0,
+        10000
+      ],
+      "exclude_trials_with_gaps_over_250_ms": false,
+      "phone_trials_retained": {
+        "GTI9505": 459,
+        "XT1032": 60
+      },
+      "participants_retained": 29,
+      "distinct_vectors_per_trial": {
+        "fine": {
+          "mean": 782.2591249033934,
+          "ci95": [
+            738.9092998803424,
+            825.7076213927622
+          ]
+        },
+        "whole": {
+          "mean": 555.729326826128,
+          "ci95": [
+            513.3389633932067,
+            597.0740049403412
+          ]
+        },
+        "difference": {
+          "mean": -226.52979807726535,
+          "ci95": [
+            -248.2873646354861,
+            -207.5032909110931
+          ]
+        }
+      },
+      "previous_vector_match_fraction": {
+        "fine": {
+          "mean": 0.031230684902514794,
+          "ci95": [
+            0.021196148105870224,
+            0.04289358726557626
+          ]
+        },
+        "whole": {
+          "mean": 0.1126661036154191,
+          "ci95": [
+            0.08545230437452557,
+            0.14273435258788555
+          ]
+        },
+        "difference": {
+          "mean": 0.0814354187129043,
+          "ci95": [
+            0.060308449127120606,
+            0.10545204311615144
+          ]
+        }
+      }
+    }
+  }
+}

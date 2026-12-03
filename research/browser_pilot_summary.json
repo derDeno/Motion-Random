@@ -1,0 +1,174 @@
+{
+  "source": "browser-devicemotion",
+  "totalAttempts": 4,
+  "devices": {
+    "Pixel 9a": {
+      "attemptOutcomes": {
+        "completed": 2
+      },
+      "trials": [
+        {
+          "condition": "stationary",
+          "outcome": "completed",
+          "motionEvents": 595,
+          "acceleration": {
+            "readings": 595,
+            "spanMs": 9898.900000000023,
+            "medianCallbackGapMs": 16.699999999953434,
+            "maxCallbackGapMs": 18.0,
+            "unroundedDistinctVectors": 7,
+            "comparablePairs": 594,
+            "tenth": {
+              "distinctVectors": 7,
+              "previousVectorMatchFraction": 0.40235690235690236
+            },
+            "whole": {
+              "distinctVectors": 1,
+              "previousVectorMatchFraction": 1
+            },
+            "trimmedWindow": {
+              "comparablePairs": 479,
+              "tenth": {
+                "distinctVectors": 7,
+                "previousVectorMatchFraction": 0.44676409185803756
+              },
+              "whole": {
+                "distinctVectors": 1,
+                "previousVectorMatchFraction": 1
+              }
+            }
+          },
+          "rotationRate": {
+            "readings": 595,
+            "spanMs": 9898.900000000023,
+            "medianCallbackGapMs": 16.699999999953434,
+            "maxCallbackGapMs": 18.0
+          }
+        },
+        {
+          "condition": "shaking",
+          "outcome": "completed",
+          "motionEvents": 596,
+          "acceleration": {
+            "readings": 596,
+            "spanMs": 9916.399999999965,
+            "medianCallbackGapMs": 16.699999999953434,
+            "maxCallbackGapMs": 21.899999999965075,
+            "unroundedDistinctVectors": 541,
+            "comparablePairs": 595,
+            "tenth": {
+              "distinctVectors": 541,
+              "previousVectorMatchFraction": 0.07058823529411765
+            },
+            "whole": {
+              "distinctVectors": 308,
+              "previousVectorMatchFraction": 0.28907563025210087
+            },
+            "trimmedWindow": {
+              "comparablePairs": 479,
+              "tenth": {
+                "distinctVectors": 465,
+                "previousVectorMatchFraction": 0.031315240083507306
+              },
+              "whole": {
+                "distinctVectors": 282,
+                "previousVectorMatchFraction": 0.24843423799582465
+              }
+            }
+          },
+          "rotationRate": {
+            "readings": 596,
+            "spanMs": 9916.399999999965,
+            "medianCallbackGapMs": 16.699999999953434,
+            "maxCallbackGapMs": 21.899999999965075
+          }
+        }
+      ],
+      "accelerationPairedSessionCount": 1
+    },
+    "iPhone 17 Pro Max": {
+      "attemptOutcomes": {
+        "completed": 2
+      },
+      "trials": [
+        {
+          "condition": "stationary",
+          "outcome": "completed",
+          "motionEvents": 598,
+          "acceleration": {
+            "readings": 598,
+            "spanMs": 9949,
+            "medianCallbackGapMs": 17,
+            "maxCallbackGapMs": 18,
+            "unroundedDistinctVectors": 598,
+            "comparablePairs": 597,
+            "tenth": {
+              "distinctVectors": 6,
+              "previousVectorMatchFraction": 0.6984924623115578
+            },
+            "whole": {
+              "distinctVectors": 1,
+              "previousVectorMatchFraction": 1
+            },
+            "trimmedWindow": {
+              "comparablePairs": 479,
+              "tenth": {
+                "distinctVectors": 6,
+                "previousVectorMatchFraction": 0.6576200417536534
+              },
+              "whole": {
+                "distinctVectors": 1,
+                "previousVectorMatchFraction": 1
+              }
+            }
+          },
+          "rotationRate": {
+            "readings": 598,
+            "spanMs": 9949,
+            "medianCallbackGapMs": 17,
+            "maxCallbackGapMs": 18
+          }
+        },
+        {
+          "condition": "shaking",
+          "outcome": "completed",
+          "motionEvents": 600,
+          "acceleration": {
+            "readings": 600,
+            "spanMs": 9985,
+            "medianCallbackGapMs": 17,
+            "maxCallbackGapMs": 18,
+            "unroundedDistinctVectors": 600,
+            "comparablePairs": 599,
+            "tenth": {
+              "distinctVectors": 558,
+              "previousVectorMatchFraction": 0.025041736227045076
+            },
+            "whole": {
+              "distinctVectors": 166,
+              "previousVectorMatchFraction": 0.5108514190317195
+            },
+            "trimmedWindow": {
+              "comparablePairs": 479,
+              "tenth": {
+                "distinctVectors": 471,
+                "previousVectorMatchFraction": 0.012526096033402923
+              },
+              "whole": {
+                "distinctVectors": 156,
+                "previousVectorMatchFraction": 0.4697286012526096
+              }
+            }
+          },
+          "rotationRate": {
+            "readings": 600,
+            "spanMs": 9985,
+            "medianCallbackGapMs": 17,
+            "maxCallbackGapMs": 18
+          }
+        }
+      ],
+      "accelerationPairedSessionCount": 1
+    }
+  }
+}

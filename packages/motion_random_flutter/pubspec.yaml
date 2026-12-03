@@ -1,0 +1,19 @@
+name: motion_random_flutter
+description: Platform-generated tokens and optional motion capture for Flutter apps.
+version: 0.1.0
+repository: https://github.com/derDeno/Motion-Random
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.3
+  sensors_plus: ^7.1.1
+  web: ">=0.5.1 <2.0.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
