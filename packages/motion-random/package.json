@@ -1,0 +1,17 @@
+{
+  "name": "@derdeno/motion-random",
+  "version": "0.1.0",
+  "description": "Platform-generated tokens and optional device motion capture for browsers and Node.js",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "scripts": { "test": "node --test" }
+}

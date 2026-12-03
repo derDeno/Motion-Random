@@ -2,6 +2,15 @@
 
 How much unpredictability do phone accelerometer and gyroscope readings retain after the operating system and browser process them? [The single-file proof of concept](proof-of-concept.html) captures comparable trials and exports the readings for offline analysis. The browser demo exercises the capture and token designs for a future native app. The [working paper](white%20paper.pdf) reports a public-data reanalysis and a [two-handset browser pilot](research/README.md), and proposes a native-versus-browser hardware study. An [editable manuscript](white%20paper.docx) and the original [conference draft](conference%20paper.docx) are also available.
 
+## Libraries
+
+| Package | Supported use |
+| --- | --- |
+| [`@derdeno/motion-random`](packages/motion-random/README.md) | JavaScript and TypeScript projects. Browser motion capture and token generation in browsers and Node.js. |
+| [`motion_random_flutter`](packages/motion_random_flutter/README.md) | Flutter apps with native Android and iOS sensors or browser sensors on Flutter Web. |
+
+Both packages provide platform-generated tokens, optional foreground motion capture, and the same versioned encoding. They can be installed from the checkout. The repository’s [PolyForm Noncommercial license](LICENSE.md) applies to both packages. Commercial use requires separate permission from the licensor.
+
 ## Run a trial
 
 Serve `proof-of-concept.html` as a top-level page over HTTPS on a phone or tablet. Allow motion access when prompted. On the same device, alternate stationary and gently shaking trials. Each trial has a three-second setup period followed by a ten-second recording window. Keep the screen awake and the page visible. Download the traces before closing or reloading the tab.
