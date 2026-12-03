@@ -63,10 +63,18 @@ def eligible(trace):
     return window, None
 
 
-def window_metrics(trace, start, stop, width):
+def has_long_gap(trace):
+    return any(right[0] - left[0] > MAX_GAP_MS for left, right in pairwise(trace))
+
+
+def quantize_vector(vector, width):
     scale = round(1 / width)
+    return tuple(floor(value * scale + 0.5) for value in vector)
+
+
+def window_metrics(trace, start, stop, width):
     symbols = [
-        (time, tuple(floor(value * scale + 0.5) for value in vector))
+        (time, quantize_vector(vector, width))
         for time, vector in trace if start <= time < stop
     ]
     edges = [
@@ -107,7 +115,7 @@ def analyze(metadata, recordings):
         if reason:
             excluded[reason] += 1
             continue
-        has_gap = any(right[0] - left[0] > MAX_GAP_MS for left, right in pairwise(trace))
+        has_gap = has_long_gap(trace)
         if has_gap:
             excluded["gap over 250 ms"] += 1
         for name, (start, stop, strict) in ANALYSES.items():

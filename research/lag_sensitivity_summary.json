@@ -1,0 +1,267 @@
+{
+  "lagToleranceMs": 5,
+  "binWidthsMps2": [
+    0.1,
+    1.0
+  ],
+  "browserPilot": [
+    {
+      "handset": "Pixel 9a",
+      "condition": "stationary",
+      "results": [
+        {
+          "lagMs": 20,
+          "targets": 593,
+          "matchedPairs": 593,
+          "fineMatchFraction": 0.403035413153457,
+          "wholeMatchFraction": 1
+        },
+        {
+          "lagMs": 50,
+          "targets": 591,
+          "matchedPairs": 591,
+          "fineMatchFraction": 0.5532994923857868,
+          "wholeMatchFraction": 1
+        },
+        {
+          "lagMs": 100,
+          "targets": 588,
+          "matchedPairs": 588,
+          "fineMatchFraction": 0.4914965986394558,
+          "wholeMatchFraction": 1
+        },
+        {
+          "lagMs": 200,
+          "targets": 582,
+          "matchedPairs": 582,
+          "fineMatchFraction": 0.422680412371134,
+          "wholeMatchFraction": 1
+        }
+      ]
+    },
+    {
+      "handset": "Pixel 9a",
+      "condition": "shaking",
+      "results": [
+        {
+          "lagMs": 20,
+          "targets": 594,
+          "matchedPairs": 593,
+          "fineMatchFraction": 0.06745362563237774,
+          "wholeMatchFraction": 0.2866779089376054
+        },
+        {
+          "lagMs": 50,
+          "targets": 593,
+          "matchedPairs": 591,
+          "fineMatchFraction": 0.030456852791878174,
+          "wholeMatchFraction": 0.12521150592216582
+        },
+        {
+          "lagMs": 100,
+          "targets": 590,
+          "matchedPairs": 588,
+          "fineMatchFraction": 0.03571428571428571,
+          "wholeMatchFraction": 0.09523809523809523
+        },
+        {
+          "lagMs": 200,
+          "targets": 584,
+          "matchedPairs": 582,
+          "fineMatchFraction": 0.02577319587628866,
+          "wholeMatchFraction": 0.07388316151202749
+        }
+      ]
+    },
+    {
+      "handset": "iPhone 17 Pro Max",
+      "condition": "stationary",
+      "results": [
+        {
+          "lagMs": 20,
+          "targets": 596,
+          "matchedPairs": 596,
+          "fineMatchFraction": 0.697986577181208,
+          "wholeMatchFraction": 1
+        },
+        {
+          "lagMs": 50,
+          "targets": 594,
+          "matchedPairs": 594,
+          "fineMatchFraction": 0.7289562289562289,
+          "wholeMatchFraction": 1
+        },
+        {
+          "lagMs": 100,
+          "targets": 591,
+          "matchedPairs": 591,
+          "fineMatchFraction": 0.7411167512690355,
+          "wholeMatchFraction": 1
+        },
+        {
+          "lagMs": 200,
+          "targets": 585,
+          "matchedPairs": 585,
+          "fineMatchFraction": 0.7230769230769231,
+          "wholeMatchFraction": 1
+        }
+      ]
+    },
+    {
+      "handset": "iPhone 17 Pro Max",
+      "condition": "shaking",
+      "results": [
+        {
+          "lagMs": 20,
+          "targets": 598,
+          "matchedPairs": 598,
+          "fineMatchFraction": 0.02508361204013378,
+          "wholeMatchFraction": 0.5117056856187291
+        },
+        {
+          "lagMs": 50,
+          "targets": 597,
+          "matchedPairs": 597,
+          "fineMatchFraction": 0.005025125628140704,
+          "wholeMatchFraction": 0.23450586264656617
+        },
+        {
+          "lagMs": 100,
+          "targets": 594,
+          "matchedPairs": 594,
+          "fineMatchFraction": 0.003367003367003367,
+          "wholeMatchFraction": 0.11952861952861953
+        },
+        {
+          "lagMs": 200,
+          "targets": 588,
+          "matchedPairs": 588,
+          "fineMatchFraction": 0.0017006802721088435,
+          "wholeMatchFraction": 0.07653061224489796
+        }
+      ]
+    }
+  ],
+  "shakeunlock": {
+    "trials": 232,
+    "participants": 26,
+    "results": [
+      {
+        "lagMs": 20,
+        "targets": 230539,
+        "matchedPairs": 217747,
+        "participantsWithMatches": 26,
+        "estimates": {
+          "fine": {
+            "mean": 0.01673504409084635,
+            "ci95": [
+              0.009932438734839594,
+              0.024474324992817778
+            ]
+          },
+          "whole": {
+            "mean": 0.05854791279032071,
+            "ci95": [
+              0.04219966014204425,
+              0.075711946660466
+            ]
+          },
+          "difference": {
+            "mean": 0.04181286869947436,
+            "ci95": [
+              0.02966222989505665,
+              0.05501196237027322
+            ]
+          }
+        }
+      },
+      {
+        "lagMs": 50,
+        "targets": 229771,
+        "matchedPairs": 217849,
+        "participantsWithMatches": 26,
+        "estimates": {
+          "fine": {
+            "mean": 0.003102488162217096,
+            "ci95": [
+              0.001514104807636624,
+              0.005114004048810228
+            ]
+          },
+          "whole": {
+            "mean": 0.030347285547400946,
+            "ci95": [
+              0.018901492811895734,
+              0.042991967609576826
+            ]
+          },
+          "difference": {
+            "mean": 0.02724479738518385,
+            "ci95": [
+              0.016660809901448893,
+              0.03938839143610278
+            ]
+          }
+        }
+      },
+      {
+        "lagMs": 100,
+        "targets": 228604,
+        "matchedPairs": 217834,
+        "participantsWithMatches": 26,
+        "estimates": {
+          "fine": {
+            "mean": 0.0010460536351600052,
+            "ci95": [
+              0.0003447494790333638,
+              0.0019882158587802437
+            ]
+          },
+          "whole": {
+            "mean": 0.024704916281241353,
+            "ci95": [
+              0.01399647633836632,
+              0.03701559194863972
+            ]
+          },
+          "difference": {
+            "mean": 0.023658862646081347,
+            "ci95": [
+              0.013497454988079732,
+              0.03527292558324453
+            ]
+          }
+        }
+      },
+      {
+        "lagMs": 200,
+        "targets": 226310,
+        "matchedPairs": 215595,
+        "participantsWithMatches": 26,
+        "estimates": {
+          "fine": {
+            "mean": 0.002331743166588785,
+            "ci95": [
+              0.00042532566660686557,
+              0.005486976732826802
+            ]
+          },
+          "whole": {
+            "mean": 0.023194363499045897,
+            "ci95": [
+              0.013049400204619607,
+              0.034765209060949244
+            ]
+          },
+          "difference": {
+            "mean": 0.020862620332457112,
+            "ci95": [
+              0.01173189789232608,
+              0.03150752520020268
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

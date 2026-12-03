@@ -51,3 +51,13 @@ python research/summarize_motion_study.py ../motion-study/data --paper
 The summary lists attempts, sensor availability, callback spacing, and qualifying stationary and shaking pairs within the same tab session. The acceleration comparison uses the public-data quantization and previous-vector diagnostic. It also reports the central eight seconds as a check on the beginning and end of the gesture.
 
 [The aggregate pilot results](browser_pilot_summary.json) generated with `--paper` cover four browser trials recorded on 3 December 2026 on a Pixel 9a and an iPhone 17 Pro Max. The manifest includes per-trial results and omits the session IDs, trial IDs, and exact receipt times. The source traces stay in the local recorder. The manuscript reports these as one stationary and one shaking trial per handset. The data support a descriptive comparison of those four traces.
+
+## Fixed-lag sensitivity analysis
+
+The [fixed-lag summary](lag_sensitivity_summary.json) covers the four local browser trials and the 232 ShakeUnlock trials that pass the primary inclusion criteria. To regenerate it, provide the browser recorder directory and the original ShakeUnlock inputs.
+
+```console
+python research/analyze_lag_sensitivity.py ../motion-study/data path/to/metadata_acceleration.csv path/to/recordings
+```
+
+For each retained callback, the analyzer looks for the nearest earlier vector to the target time at lags of 20, 50, 100, or 200 ms. It accepts a pair within ±5 ms. Ties favor the earlier timestamp. If several rows share that timestamp, it uses the latest eligible row at that time. The 0.1 and 1.0 m/s² grids use identical pairs. The output reports the number of eligible targets and matched pairs alongside the match rates, so coverage is visible. ShakeUnlock comparisons use participant-weighted means and paired participant-bootstrap intervals. The browser pilot reports rates separately for each recorded trace.
