@@ -1,6 +1,6 @@
 # Phone motion experiment
 
-How much unpredictability do phone accelerometer and gyroscope readings retain after the operating system and browser process them? [The single-file proof of concept](proof-of-concept.html) captures comparable trials and exports the readings for offline analysis. The browser demo exercises the capture and token designs for a future native app. The [working paper](white%20paper.pdf) reports a [reproducible analysis of public shaking data](research/README.md) and proposes a native-versus-browser hardware study. An [editable manuscript](white%20paper.docx) and the original [conference draft](conference%20paper.docx) are also available.
+How much unpredictability do phone accelerometer and gyroscope readings retain after the operating system and browser process them? [The single-file proof of concept](proof-of-concept.html) captures comparable trials and exports the readings for offline analysis. The browser demo exercises the capture and token designs for a future native app. The [working paper](white%20paper.pdf) reports a public-data reanalysis and a [two-handset browser pilot](research/README.md), and proposes a native-versus-browser hardware study. An [editable manuscript](white%20paper.docx) and the original [conference draft](conference%20paper.docx) are also available.
 
 ## Run a trial
 

@@ -25,7 +25,7 @@ The published source files used for [the included results](shakeunlock_summary.j
 - The previous-vector match fraction is the share of adjacent rows with equal quantized triples when their timestamp gap is positive and at most 250 ms. Distinct-vector counts include all rows in the selected window.
 - Trial metrics are averaged within participants, then participants are weighted equally. Intervals use a paired percentile bootstrap of participants with 10,000 resamples. The sensitivity checks trim one second from each end or retain recordings with long gaps while continuing to omit pairs that cross those gaps.
 
-These are exploratory estimates for one historical shaking corpus. The follow-up study needs direct rest and shaking comparisons on the same handset, plus matched native and browser recordings. Use the same quantization and time-lag rules for both access paths, log dropped trials, and freeze the main outcome before examining new data. The manuscript describes the collection and analysis protocol.
+These are exploratory estimates for one historical shaking corpus. The two-phone browser pilot below adds a first within-handset comparison of rest and shaking. The follow-up study needs repeated trials and matched native and browser recordings. Use the same quantization and time-lag rules for both access paths, log dropped trials, and freeze the main outcome before examining new data.
 
 ## Local two-phone browser pilot
 
@@ -45,6 +45,9 @@ The recorder writes one JSON file per attempt under `data/` in its state directo
 
 ```console
 python research/summarize_motion_study.py ../motion-study/data
+python research/summarize_motion_study.py ../motion-study/data --paper
 ```
 
-The summary lists attempts, sensor availability, callback spacing, and qualifying stationary and shaking pairs within the same tab session. The acceleration comparisons reuse the public-data quantization and previous-vector diagnostic. These browser recordings are a feasibility pilot for the later native versus browser experiment.
+The summary lists attempts, sensor availability, callback spacing, and qualifying stationary and shaking pairs within the same tab session. The acceleration comparison uses the public-data quantization and previous-vector diagnostic. It also reports the central eight seconds as a check on the beginning and end of the gesture.
+
+[The aggregate pilot results](browser_pilot_summary.json) generated with `--paper` cover four browser trials recorded on 3 December 2026 on a Pixel 9a and an iPhone 17 Pro Max. The manifest includes per-trial results and omits the session IDs, trial IDs, and exact receipt times. The source traces stay in the local recorder. The manuscript reports these as one stationary and one shaking trial per handset. The data support a descriptive comparison of those four traces.

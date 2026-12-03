@@ -18,11 +18,26 @@ def describe(samples, sensor):
         summary.update(
             spanMs=observed[-1][0] - observed[0][0],
             medianCallbackGapMs=median(deltas),
+            maxCallbackGapMs=max(deltas),
         )
-    if sensor == "acceleration" and any(delta <= 250 for delta in deltas):
-        for label, width in (("tenth", 0.1), ("whole", 1.0)):
-            distinct, matches = window_metrics(observed, 0, 10_000, width)
-            summary[label] = {"distinctVectors": distinct, "previousVectorMatchFraction": matches}
+    if sensor == "acceleration":
+        summary["unroundedDistinctVectors"] = len({tuple(vector) for _, vector in observed})
+        summary.update(quantized_window(observed, 0, 10_000))
+        trimmed = quantized_window(observed, 1_000, 9_000)
+        if trimmed:
+            summary["trimmedWindow"] = trimmed
+    return summary
+
+
+def quantized_window(observed, start, stop):
+    window = [(time, vector) for time, vector in observed if start <= time < stop]
+    comparable_pairs = sum(0 < right[0] - left[0] <= 250 for left, right in pairwise(window))
+    if not comparable_pairs:
+        return {}
+    summary = {"comparablePairs": comparable_pairs}
+    for label, width in (("tenth", 0.1), ("whole", 1.0)):
+        distinct, matches = window_metrics(window, start, stop, width)
+        summary[label] = {"distinctVectors": distinct, "previousVectorMatchFraction": matches}
     return summary
 
 
@@ -67,7 +82,15 @@ def summarize(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path, help="The recorder's data directory")
+    parser.add_argument("--paper", action="store_true", help="Omit trial identifiers and exact receipt times")
     args = parser.parse_args()
     if not args.data.is_dir():
         parser.error("Pass the existing data directory created by the recorder.")
-    print(json.dumps(summarize(args.data), indent=2, ensure_ascii=False))
+    summary = summarize(args.data)
+    if args.paper:
+        for device in summary["devices"].values():
+            device["accelerationPairedSessionCount"] = len(device.pop("accelerationPairedSessions"))
+            for record in device["trials"]:
+                for field in ("trialId", "sessionId", "receivedAt"):
+                    del record[field]
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
