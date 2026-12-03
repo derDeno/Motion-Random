@@ -1,0 +1,28 @@
+# ShakeUnlock secondary analysis
+
+This analysis measures how quantization changes the observed variation and repeat frequency of phone accelerometer readings during shaking. It uses existing Android recordings from the [u’smile ShakeUnlock database](https://usmile.at/downloads). Please credit [Findling et al.](https://doi.org/10.1109/TMC.2016.2582489) when using the data. The analysis uses the phone recordings only and excludes watch recordings.
+
+## Reproduce the results
+
+1. Download the [original acceleration metadata](https://usmile.at/datasets-authentication/shake-db/2014_usmile_shake_unlock/metadata_acceleration.csv) and [time-series archive](https://usmile.at/datasets-authentication/shake-db/2014_usmile_shake_unlock/usmile_shakeunlock2014_acceleration.7z) from u’smile. Extract the archive into a recordings directory. The raw recordings stay at the source.
+2. With Python 3.11 or newer, run the following command from the repository root. The script prints the aggregate JSON to standard output.
+
+```console
+python research/analyze_shakeunlock.py path/to/metadata_acceleration.csv path/to/recordings
+```
+
+The published source files used for [the included results](shakeunlock_summary.json) had these SHA-256 digests.
+
+| File | SHA-256 |
+| --- | --- |
+| `metadata_acceleration.csv` | `9dcf5a3bb236eb45a6322eab64dc159436f8c180c786d900c4e0ca9a75c67001` |
+| `usmile_shakeunlock2014_acceleration.7z` | `47a6fe4299ad30ded9206738035d9c8e3641da616add32dd06cb9f07fe058ee0` |
+
+## How to read the output
+
+- The primary window starts at the first recorded timestamp and ends before 10,000 ms. It requires at least 9,500 ms of coverage, no backward timestamp jumps in the recording, and no gaps over 250 ms inside the window.
+- Each axis uses nearest-grid rounding with ties toward positive infinity, matching the prototype’s whole-unit rounding rule. The 0.1 and 1.0 m/s² grids are applied to the same samples. The finer grid is an analytical comparison.
+- The previous-vector match fraction is the share of adjacent rows with equal quantized triples when their timestamp gap is positive and at most 250 ms. Distinct-vector counts include all rows in the selected window.
+- Trial metrics are averaged within participants, then participants are weighted equally. Intervals use a paired percentile bootstrap of participants with 10,000 resamples. The sensitivity checks trim one second from each end or retain recordings with long gaps while continuing to omit pairs that cross those gaps.
+
+These are exploratory estimates for one historical shaking corpus. The follow-up study needs direct rest and shaking comparisons on the same handset, plus matched native and browser recordings. Use the same quantization and time-lag rules for both access paths, log dropped trials, and freeze the main outcome before examining new data. The manuscript describes the collection and analysis protocol.
