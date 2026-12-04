@@ -3,7 +3,7 @@
 How much unpredictability do phone accelerometer and gyroscope readings retain after the operating system and browser process them? [The single-file proof of concept](proof-of-concept.html) captures comparable trials and exports the readings for offline analysis. The browser demo exercises the capture and token designs for a future native app. The papers report a public-data reanalysis and a [two-handset browser pilot](research/README.md), and propose a native-versus-browser hardware study.
 
 - **White paper** — [PDF](white%20paper.pdf) · [Word](white%20paper.docx)
-- **ICAIIT 2027 manuscript** — [PDF](ICAIIT%202027%20-%20Author%20Copy.pdf) · [Word](ICAIIT%202027%20-%20Author%20Copy.docx)
+- **ICAIIT 2027 manuscript** — [PDF](ICAIIT%202027%20Manuscript.pdf) · [Word](ICAIIT%202027%20Manuscript.docx)
 
 ## Libraries
 
